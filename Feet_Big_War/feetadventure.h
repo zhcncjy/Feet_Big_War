@@ -13,6 +13,7 @@ class theadvnteofft {
 	vector<_NPCdata> unusualNPC;
 	short ablerushingtime = 1800;//可冲刺时间(1/60frame)
 
+	
 	//脚脚探索渲染
 	void paintavt();
 	//创上去的反应
@@ -30,4 +31,6 @@ class theadvnteofft {
 public:
 	//脚脚探索主函数
 	void adventuremain();
+	//析构函数
+	~theadvnteofft();
 };

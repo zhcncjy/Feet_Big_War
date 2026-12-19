@@ -1,5 +1,12 @@
 ﻿#include "tools.h"
-
+//调试信息输出(至屏幕)
+void JDebug(LPCTSTR log) {
+	if (GetAsyncKeyState(VK_F3) & 0x8000) {
+		settextcolor(BLACK); 
+		settextstyle(50, 0, "楷体");
+		outtextxy(0, 0, log);
+	}
+}
 //增加新日志
 void addlog(_logcls logclass, string logdata) {
 	_log logtmp;

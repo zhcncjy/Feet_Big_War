@@ -10,19 +10,19 @@
 #include <wchar.h>
 #include <Windows.h>
 
-#define DEBUG								//正在调试
+//#define DEBUG								//正在调试
 #define INF 32767							//无限
+#define IDFAILED 0							//MessageBox失败
 #define CNTIMEAREA (+8)						//中国处于东8区
 #define MINSECONDS 60						//一分钟的秒数
 #define HOURSECONDS 3600					//一小时的秒数
 #define DAYSECONDS 86400					//一天的秒数
 #define countofitems 4						//物品数量
-#define countofnpctype 4					//NPC类型数量
+#define countofnpctype 5					//NPC类型数量
 #define countofbadnpctype 1					//敌对NPC数量(玩家数字代号)
 #define countofunusualnpctype 0				//非常规NPC类型数量
 #define countoffavitems 0					//脚脚探索物品数量
 #define addinpointcount 14					//插入点数量
-#define IDFAILED 0							//MessageBox失败
 
 typedef int MB_CHOOSE;//MessageBox返回值
 
@@ -97,6 +97,10 @@ struct _worldNPCdata {
 	long long x = 0;//x坐标
 	long long y = 0;//y坐标
 };
+//区块数据
+struct _chunkdata {
+
+};
 vector<vector<painttask>> addinspainttasklist;//插件渲染任务列表
 short coinsofpayitems[countofitems];//物品价格
 float windowasp = 1.0;//窗口缩放
@@ -119,6 +123,8 @@ IMAGE NPCskinmask[countofnpctype];//NPC外形掩码图
 IMAGE exitbtnimg;//退出按钮图片
 IMAGE exitbtnmask;//退出按钮掩码图
 
+//调试信息输出
+void JDebug(LPCTSTR log);
 //增加新日志
 void addlog(_logcls logclass, string logdata);
 //带报错的定制版freopen

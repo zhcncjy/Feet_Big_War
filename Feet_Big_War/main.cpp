@@ -2,7 +2,12 @@
 #include "login.h"
 #include "menu.h"
 
-int main() {
+int WINAPI _tWinMain(
+	HINSTANCE hInstance,
+	HINSTANCE hPrevInstance,
+	LPSTR lpCmdLine,
+	int nCmdShow
+){
 	load();
 	if (!willappstart) {
 		MessageBox(GetHWnd(),
